@@ -82,6 +82,7 @@ public class TestMode extends OpMode {
             new Mode("Test: Limelight",                               LimelightTest::new,         TEST_MS, false),
             new Mode("Test: intake (Yellow Jacket 312)",              IntakeTest::new,            TEST_MS, false),
             new Mode("Test: flywheel (launcher + feeders)",           FlywheelTest::new,          TEST_MS, false),
+            new Mode("Test: flywheel only",                           FlywheelOnly::new,          TEST_MS, false),
             // ---- Older TeleOps ----
             new Mode("Old TeleOp: TeamBotTeleop",                     TeamBotTeleop::new,         TELEOP_MS, false),
             new Mode("Old TeleOp: TeamBotTeleop_analytics",           TeamBotTeleop_analytics::new, TELEOP_MS, false),
