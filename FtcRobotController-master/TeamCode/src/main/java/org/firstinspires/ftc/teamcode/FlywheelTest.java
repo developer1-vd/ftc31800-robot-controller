@@ -5,6 +5,8 @@ import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import com.qualcomm.robotcore.hardware.CRServo;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
+
+import org.firstinspires.ftc.teamcode.mechanisms.FeederLauncher;
 import com.qualcomm.robotcore.util.ElapsedTime;
 
 import org.firstinspires.ftc.robotcore.external.navigation.CurrentUnit;
@@ -85,7 +87,7 @@ public class FlywheelTest extends OpMode {
             flywheel.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.FLOAT);   // coast down
             flywheel.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
             flywheel.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
-            flywheel.setDirection(DcMotor.Direction.FORWARD);                 // same as the teleop
+            flywheel.setDirection(FeederLauncher.FLYWHEEL_DIRECTION);   // set once in FeederLauncher
         } catch (Exception e) {
             flywheel = null;
         }
@@ -182,7 +184,7 @@ public class FlywheelTest extends OpMode {
         }
         if (mode != Mode.STOPPED && rpm < -100) {
             telemetry.addLine("⚠️ The flywheel reads BACKWARDS: if it really spins the wrong way, change"
-                    + " the launcher's direction (teleop, FeederLauncher and this test all use FORWARD).");
+                    + " FeederLauncher.FLYWHEEL_DIRECTION (every OpMode uses it).");
         }
         telemetry.addLine("A spin | B stop | D-pad ±50 / presets | LB/RB test shot | hold Y top speed | X clear");
         telemetry.update();

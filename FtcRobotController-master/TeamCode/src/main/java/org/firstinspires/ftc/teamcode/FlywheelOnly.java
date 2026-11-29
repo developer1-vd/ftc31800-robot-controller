@@ -5,6 +5,8 @@ import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
 
+import org.firstinspires.ftc.teamcode.mechanisms.FeederLauncher;
+
 /**
  * Runs ONLY the flywheel ("launcher" motor). Nothing else moves.
  *
@@ -37,7 +39,7 @@ public class FlywheelOnly extends OpMode {
             flywheel.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.FLOAT);   // coast down
             flywheel.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
             flywheel.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
-            flywheel.setDirection(DcMotor.Direction.FORWARD);                 // same as the teleop
+            flywheel.setDirection(FeederLauncher.FLYWHEEL_DIRECTION);   // set once in FeederLauncher
             telemetry.addLine("Flywheel ready. Gamepad2: A = start, B = stop, D-pad up/down = +/-25 RPM.");
         } catch (Exception e) {
             flywheel = null;

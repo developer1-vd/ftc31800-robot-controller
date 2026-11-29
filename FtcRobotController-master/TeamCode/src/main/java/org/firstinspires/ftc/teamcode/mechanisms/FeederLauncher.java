@@ -12,6 +12,12 @@ import org.firstinspires.ftc.robotcore.external.Telemetry;
 
 public class FeederLauncher {
 
+    /**
+     * Which way the flywheel ("launcher") spins to shoot. Set ONCE here: the teleop, the autos,
+     * FlywheelTest and Flywheel Only all use it. If the flywheel spins the wrong way, flip it.
+     */
+    public static final DcMotor.Direction FLYWHEEL_DIRECTION = DcMotor.Direction.REVERSE;
+
     private Telemetry telemetry;
     private CRServo feeder = null;    // Continuous rotation servo that pushes rings/pixels into shooter
 
@@ -92,7 +98,7 @@ public class FeederLauncher {
             flywheel.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.FLOAT); // Allows spin-down
             flywheel.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);       // Reset encoder
             flywheel.setMode(DcMotor.RunMode.RUN_USING_ENCODER);            // Required for setVelocity()
-            flywheel.setDirection(DcMotor.Direction.FORWARD);               // Typical shooter direction
+            flywheel.setDirection(FLYWHEEL_DIRECTION);                      // set once, above
         }
 
         launchState = LaunchState.IDLE;

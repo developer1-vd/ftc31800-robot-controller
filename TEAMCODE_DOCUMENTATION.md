@@ -346,7 +346,8 @@ Advanced autonomous implementations using Pedro Pathing library for precise path
   `HeadingInterpolator.facingPoint(HIVE_X, HIVE_Y)` (72, 72 = field center), so it arrives aimed.
 
 ### 15. **FlywheelTest** (also in TEST MODE)
-- Tests the `launcher` flywheel (28 ticks/rev, velocity control, FORWARD like the teleop) and the
+- Tests the `launcher` flywheel (28 ticks/rev, velocity control, direction from
+  `FeederLauncher.FLYWHEEL_DIRECTION`, REVERSE: set once there for every OpMode) and the
   `feederServoLeft` / `feederServoRight` servos. Gamepad1 or gamepad2:
   A = spin to the target, B = stop, D-pad UP/DOWN = ±50 RPM, D-pad LEFT/RIGHT = presets
   (`ShotPlanner.RPM_TABLE` + 3150), LB/RB = test shot with the left/right feeder (1 s, only when at

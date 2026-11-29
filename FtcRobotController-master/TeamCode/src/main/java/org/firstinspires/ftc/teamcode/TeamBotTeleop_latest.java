@@ -13,6 +13,7 @@ import org.firstinspires.ftc.teamcode.mechanisms.RPM_per_dist;
 import org.firstinspires.ftc.teamcode.mechanisms.AprilTagWebcam;
 import org.firstinspires.ftc.teamcode.mechanisms.BallDetector;
 import org.firstinspires.ftc.teamcode.mechanisms.CellTarget;
+import org.firstinspires.ftc.teamcode.mechanisms.FeederLauncher;
 import org.firstinspires.ftc.teamcode.mechanisms.Intake;
 import org.firstinspires.ftc.teamcode.mechanisms.LimelightVision;
 import org.firstinspires.ftc.teamcode.mechanisms.LookAroundScanner;
@@ -239,7 +240,7 @@ public class TeamBotTeleop_latest extends OpMode {
             // We’ll switch to RUN_USING_ENCODER so .setVelocity() works in loop()
             flywheel.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
             flywheel.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
-            flywheel.setDirection(DcMotor.Direction.FORWARD);
+            flywheel.setDirection(FeederLauncher.FLYWHEEL_DIRECTION);   // set once in FeederLauncher
         }
 
 
